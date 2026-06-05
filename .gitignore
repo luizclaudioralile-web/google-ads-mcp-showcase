@@ -1,0 +1,32 @@
+# === Credenciais / segredos (NUNCA versionar) ===
+google-ads.yaml
+google-ads-*.yaml
+*service_account*.json
+brand-monitor-*.json
+accounts_config.json
+.env
+.env.*
+
+# === Dados locais / saídas (podem conter dados de cliente) ===
+*.db
+metrics_history.db
+reports/
+output/
+*.docx
+*.xlsx
+*.csv
+spec_*.json
+
+# === Claude Code (config local com segredos) ===
+.claude/settings.local.json
+
+# === Python ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/

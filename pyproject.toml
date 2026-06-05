@@ -1,0 +1,24 @@
+[project]
+name = "google-ads-mcp"
+version = "1.0.0"
+description = "MCP server para Google Ads API (BrandGuard)"
+requires-python = ">=3.10"
+dependencies = [
+    "google-ads",
+    "requests",
+    "mcp",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+google-ads-mcp = "mcp_server.server:main"
+
+[tool.setuptools]
+packages = ["mcp_server", "google_ads_core"]
+
+[tool.pytest.ini_options]
+markers = [
+    "live: testes de integração que requerem acesso real à Google Ads API",
+]

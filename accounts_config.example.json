@@ -1,0 +1,36 @@
+{
+  "profiles": [
+    {
+      "google_ads_yaml": "google-ads.yaml",
+      "clients": [
+        {
+          "client_name": "Example Client A",
+          "accounts": [{ "customer_id": "1111111111", "name": "Example Client A" }],
+          "keywords": ["brandx", "brandx loja"],
+          "keyword_groups": { "puras": ["brandx"], "compostas": ["brandx loja"] },
+          "logo_url": null,
+          "client_color": null
+        },
+        {
+          "client_name": "Example Client B (MCC)",
+          "mcc_id": "2222222222",
+          "monitor_all_accounts_in_mcc": true,
+          "exclude_accounts": ["3333333333"],
+          "keywords": ["brandy"],
+          "keyword_groups": { "puras": ["brandy"], "compostas": [] }
+        }
+      ]
+    }
+  ],
+  "alert_thresholds": {
+    "cpc_variation_pct": 20,
+    "is_variation_pct": 15,
+    "cost_per_conversion_variation_pct": 20
+  },
+  "google_chat_webhook_url": "https://chat.googleapis.com/v1/spaces/SPACE_ID/messages?key=YOUR_KEY&token=YOUR_TOKEN",
+  "pipefy": {
+    "api_url": "https://api.pipefy.com/graphql",
+    "api_token": "YOUR_PIPEFY_TOKEN",
+    "pipe_id": "000000000"
+  }
+}
