@@ -1,0 +1,244 @@
+{
+  "client_name": "Example Co",
+  "password": "ExampleCoBrandGuard",
+  "title": "Análise de Variação de CPC",
+  "subtitle": "Diagnóstico de Performance — Google Ads",
+  "period_label": "11/03/2026 a 09/04/2026",
+  "generated_at": "10/04/2026",
+  "branding": {
+    "primary": "#2563EB",
+    "primary_light": "#3B82F6",
+    "primary_dark": "#1E40AF",
+    "client_logo": { "type": "icon", "icon_class": "fas fa-cloud" },
+    "brandguard_logo_url": null
+  },
+  "tabs": [
+    {
+      "id": "overview",
+      "icon": "fas fa-chart-pie",
+      "label": "Visão Geral",
+      "blocks": [
+        {
+          "type": "summary-banner",
+          "items": [
+            { "label": "CPC Médio (últimos 30d)", "value": "R$ 0,74", "sub": "Anterior: R$ 0,53 · ▲ 39,6%" },
+            { "label": "Impression Share", "value": "97,34%", "sub": "Anterior: 97,59% · estável" },
+            { "label": "Custo / Conversão", "value": "R$ 15,01", "sub": "Anterior: R$ 12,35 · ▲ 21,5%" },
+            { "label": "Data de Inflexão", "value": "26/03", "sub": "Padrão detectado: degrau permanente" }
+          ]
+        },
+        {
+          "type": "evolution-cards",
+          "items": [
+            { "label": "CPC (exampleco)", "from": "R$ 0,53", "to": "R$ 0,74", "tone": "negative", "badge": "+39,6% · ALTA", "badge_bg": "#FEE2E2", "badge_color": "#991B1B" },
+            { "label": "IS (exampleco)", "from": "97,59%", "to": "97,34%", "tone": "neutral", "badge": "-0,26% · BAIXA", "badge_bg": "#F1F5F9", "badge_color": "#334155" },
+            { "label": "Custo / Conversão", "from": "R$ 12,35", "to": "R$ 15,01", "tone": "negative", "badge": "+21,5% · ALTA", "badge_bg": "#FEE2E2", "badge_color": "#991B1B" }
+          ]
+        },
+        {
+          "type": "alert-box",
+          "variant": "auto",
+          "icon": "fas fa-lightbulb",
+          "title": "Resumo Executivo",
+          "bullets": [
+            "CPC médio subiu +39,6% (R$ 0,53 → R$ 0,74) entre mês anterior e últimos 30 dias, com inflexão permanente a partir de 26/03/2026.",
+            "Causa primária: estratégia Target Impression Share na <code>C01_Search_Branded_Exata_SR</code> força lances automáticos para compensar 34,23% de IS perdido por classificação.",
+            "Causa secundária: termo genérico 'example' consome R$ 484,60 (31% do custo total) com apenas 1 conversão e CPC médio de R$ 1,67 — keyword irrelevante acionada pelo grupo <code>CJ02_Frase</code>.",
+            "IS permanece estável (~97%) indicando que não é problema de orçamento, mas sim de custo por clique elevado.",
+            "Custo/Conversão subiu +21,5% (R$ 12,35 → R$ 15,01) como reflexo direto do CPC maior e do mix piorado por 'example'."
+          ]
+        },
+        {
+          "type": "kpi-cards",
+          "title": "Contexto da Campanha",
+          "icon": "fas fa-cog",
+          "items": [
+            { "label": "Campanha Ativa", "value": "C01_Search_Branded", "sub": "Tipo Search · match exato", "value_size": "text", "border": "border-blue" },
+            { "label": "Estratégia de Lance", "value": "Target Imp. Share", "sub": "Automático — lances ajustados por IS alvo", "value_size": "text", "border": "border-orange" },
+            { "label": "Orçamento Diário", "value": "R$ 200", "sub": "Sem limitação por budget", "border": "border-green" },
+            { "label": "Quality Score", "value": "10/10", "sub": "Nota máxima (branded)", "border": "border-blue" },
+            { "label": "IS Perdido (Rank)", "value": "34,23%", "sub": "Perdido por classificação (concorrência)", "border": "border-red", "tone": "negative" },
+            { "label": "IS Perdido (Budget)", "value": "0,21%", "sub": "Orçamento não é fator limitante", "border": "border-green", "tone": "positive" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evolution",
+      "icon": "fas fa-chart-line",
+      "label": "Evolução CPC",
+      "blocks": [
+        {
+          "type": "kpi-cards",
+          "items": [
+            { "label": "CPC médio — antes da inflexão (11/03 a 25/03)", "value": "R$ 0,69", "sub": "15 dias · Média estável com variação normal", "border": "border-blue" },
+            { "label": "CPC médio — após inflexão (26/03 a 09/04)", "value": "R$ 1,13", "sub": "▲ +63,8% vs período anterior", "sub_style": "badge-red", "tone": "negative", "border": "border-red" },
+            { "label": "Data de inflexão detectada", "value": "26/03/2026", "sub": "Padrão \"degrau\" — elevação permanente do patamar de CPC", "border": "border-blue", "tone": "positive" }
+          ]
+        },
+        {
+          "type": "chart-mixed",
+          "id": "chart_cpc_daily",
+          "title": "CPC Diário — Keyword \"exampleco\"",
+          "explanation": "<span class=\"legend-dot\"></span>Pontos vermelhos = datas de inflexão&nbsp; · &nbsp;- - - Linha tracejada = CPC período anterior (R$ 0,53)",
+          "inflection_dates": ["26/03", "28/03", "04/04", "05/04", "09/04"],
+          "reference_line": { "value": 0.53, "label": "CPC anterior: R$ 0,53" },
+          "shaded_zone": { "from": "26/03" },
+          "config": {
+            "type": "bar",
+            "data": {
+              "labels": ["11/03","12/03","13/03","14/03","15/03","16/03","17/03","18/03","19/03","20/03","21/03","22/03","23/03","24/03","25/03","26/03","27/03","28/03","29/03","30/03","31/03","01/04","02/04","03/04","04/04","05/04","06/04","07/04","08/04","09/04"],
+              "datasets": [
+                { "type": "bar", "label": "Cliques", "data": [88,90,70,43,27,67,77,79,93,72,31,34,83,96,113,71,83,43,23,73,68,78,58,32,25,30,109,67,73,83], "backgroundColor": "rgba(59,130,246,0.28)", "yAxisID": "y" },
+                { "type": "line", "label": "CPC (R$)", "data": [0.613,0.699,0.768,0.640,0.708,0.781,0.542,0.840,0.718,0.496,0.611,0.694,0.543,0.866,0.756,0.981,0.904,1.479,1.095,0.906,1.173,0.981,0.989,1.190,1.446,1.496,1.175,1.064,0.583,1.383], "borderColor": "#2563EB", "backgroundColor": "rgba(37,99,235,0.08)", "fill": true, "tension": 0.3, "yAxisID": "y1", "pointBorderWidth": 2 }
+              ]
+            },
+            "options": {
+              "responsive": true,
+              "maintainAspectRatio": false,
+              "plugins": { "legend": { "position": "top" } },
+              "scales": {
+                "y":  { "type": "linear", "position": "right", "title": { "display": true, "text": "Cliques" }, "grid": { "drawOnChartArea": false } },
+                "y1": { "type": "linear", "position": "left",  "title": { "display": true, "text": "CPC (R$)" }, "ticks": { "callback": "function(v){return 'R$ '+v.toFixed(2);}" } }
+              }
+            }
+          }
+        },
+        {
+          "type": "alert-box",
+          "variant": "auto",
+          "icon": "fas fa-chart-line",
+          "title": "Análise da inflexão",
+          "bullets": [
+            "A média de CPC antes de 26/03 era R$ 0,69; a partir dessa data saltou para R$ 1,13 (+63,8%).",
+            "Picos acima de R$ 1,40 em 28/03, 04/04, 05/04 e 09/04 sugerem ajustes automáticos persistentes da estratégia Target Impression Share.",
+            "Padrão de degrau (não spike isolado) confirma mudança estrutural — não é ruído sazonal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "icon": "fas fa-stethoscope",
+      "label": "Diagnóstico",
+      "blocks": [
+        {
+          "type": "issue-cards",
+          "title": "Problemas de Configuração",
+          "icon": "fas fa-triangle-exclamation",
+          "items": [
+            {
+              "campaign": "C01_Search_Branded_Exata_SR",
+              "severity": "ALTA",
+              "problem": "Estratégia de lance inadequada",
+              "detail": "Target Impression Share força lances automáticos para atingir % de IS alvo. IS perdido por classificação: 34,23%. Para campanha branded pura, recomendado Maximize Clicks com CPC máximo."
+            },
+            {
+              "campaign": "C01 / CJ02_Frase",
+              "severity": "ALTA",
+              "problem": "Grupo de frase acionando termo irrelevante 'example'",
+              "detail": "Grupo CJ02_Frase ativo aciona o termo genérico 'example' (hotelaria/turismo em inglês). 'example': 290 cliques, R$ 484,60, CPC R$ 1,67, apenas 1 conversão nos últimos 30 dias."
+            }
+          ]
+        },
+        {
+          "type": "correlation-table",
+          "title": "Matriz de Correlação",
+          "icon": "fas fa-diagram-project",
+          "rows": [
+            {
+              "trend": "up",
+              "variacao": "CPC +39,6%",
+              "variacao_sub": "exampleco",
+              "causa": "Target Impression Share + aumento de concorrência no leilão",
+              "evidencia": "rank_lost_impression_share: 34,23% indica concorrência crescente; TIS ajusta lances automaticamente para recuperar IS perdido, elevando CPC",
+              "acao": "Substituir TIS por Maximize Clicks com CPC máximo R$ 0,59 na C01_Search_Branded_Exata_SR"
+            },
+            {
+              "trend": "up",
+              "variacao": "CPC inflado",
+              "variacao_sub": "pelo termo \"example\"",
+              "causa": "Grupo CJ02_Frase acionando termo genérico 'example' (hotelaria/turismo)",
+              "evidencia": "'example' representa 31% do custo total (R$ 484,60) com CPC médio R$ 1,67 e apenas 1 conversão",
+              "acao": "Negativar 'example' em correspondência exata na campanha C01; avaliar revisão do grupo CJ02_Frase"
+            },
+            {
+              "trend": "up",
+              "variacao": "Custo/Conv +21,5%",
+              "variacao_sub": "impacto no mix",
+              "causa": "Mix de termos piorado: 'example' dilui eficiência da campanha",
+              "evidencia": "exampleco: 72 conv em R$ 1.072,71 (CPConv R$ 14,90); 'example': 1 conv em R$ 484,60 (CPConv R$ 484,60)",
+              "acao": "Negativar 'example' eliminará R$ 484/período e reduzirá CPConv estimado para R$ 12,84"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "icon": "fas fa-magnifying-glass",
+      "label": "Termos de Busca",
+      "blocks": [
+        {
+          "type": "table-sortable",
+          "title": "Variação de CPC por Termo de Busca",
+          "headers": ["Termo", "CPC anterior", "CPC atual", "Δ%", "Custo atual", "Cliques atuais"],
+          "rows": [
+            ["exampleco",  "R$ 0,53", "R$ 0,74", "<span class=\"tag tag-danger\">+38,9%</span>",  "R$ 1.072,71", "1.457"],
+            ["example",       "R$ 1,74", "R$ 1,67", "<span class=\"tag tag-success\">-4,2%</span>",  "R$ 484,60",   "290"],
+            ["example co", "R$ 0,36", "R$ 0,50", "<span class=\"tag tag-danger\">+40,4%</span>",  "R$ 99,72",    "198"],
+            ["exemplco",  "R$ 2,85", "R$ 1,21", "<span class=\"tag tag-success\">-57,4%</span>", "R$ 6,07",     "5"]
+          ]
+        },
+        {
+          "type": "chart-bar",
+          "id": "chart_term_cpc",
+          "title": "CPC anterior × atual (top termos)",
+          "config": {
+            "type": "bar",
+            "data": {
+              "labels": ["exampleco", "example", "example co", "exemplco"],
+              "datasets": [
+                { "label": "CPC anterior (R$)", "data": [0.53, 1.74, 0.36, 2.85], "backgroundColor": "rgba(148,163,184,0.6)" },
+                { "label": "CPC atual (R$)",    "data": [0.74, 1.67, 0.50, 1.21], "backgroundColor": "rgba(37,99,235,0.8)" }
+              ]
+            },
+            "options": { "responsive": true, "maintainAspectRatio": false }
+          }
+        },
+        {
+          "type": "chart-doughnut",
+          "id": "chart_term_cost",
+          "title": "Distribuição de custo por termo",
+          "config": {
+            "type": "doughnut",
+            "data": {
+              "labels": ["exampleco", "example", "example co", "exemplco"],
+              "datasets": [{ "data": [1072.71, 484.60, 99.72, 6.07], "backgroundColor": ["#2563EB", "#E74C3C", "#F39C12", "#94A3B8"] }]
+            },
+            "options": { "responsive": true, "maintainAspectRatio": false }
+          }
+        }
+      ]
+    },
+    {
+      "id": "opportunities",
+      "icon": "fas fa-lightbulb",
+      "label": "Recomendações",
+      "blocks": [
+        {
+          "type": "opportunity-list",
+          "title": "Oportunidades Identificadas",
+          "items": [
+            { "severity": "ALTA",  "title": "Negativar termo 'example' em correspondência exata", "description": "Na campanha C01_Search_Branded_Exata_SR — elimina R$ 484/período (31% do custo) com apenas 1 conversão e CPC de R$ 1,67." },
+            { "severity": "ALTA",  "title": "Substituir Target Impression Share por Maximize Clicks", "description": "Com CPC máximo de R$ 0,59 na C01_Search_Branded_Exata_SR — calculado sobre keywords com 80% dos cliques (exampleco, CPC médio R$ 0,74 × 0,80)." },
+            { "severity": "MÉDIA", "title": "Revisar o grupo CJ02_Frase", "description": "Avaliar pausar ou adicionar negativos para bloquear termos genéricos como 'example' que não convertem." },
+            { "severity": "MÉDIA", "title": "Verificar PMax C08_Pmax_SR no Google Ads UI", "description": "IS 9,99% truncado pela API; confirmar veiculação para termos branded e configurar exclusão de marca própria se necessário." },
+            { "severity": "BAIXA", "title": "Consultar Informações de Leilão para 'exampleco'", "description": "Nomes de concorrentes não disponíveis via API; relevante dado o rank_lost IS de 34,23%." }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer_text": "BrandGuard — Proteção e Performance de Marca · Período: 11/03/2026 a 09/04/2026"
+}

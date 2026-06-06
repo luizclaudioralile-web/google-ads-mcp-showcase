@@ -203,7 +203,7 @@ def keyword_cost_share(
 
     ESTA É A FERRAMENTA CORRETA para perguntas como:
     - "Qual o share de custo da marca brandx?"
-    - "Quanto gastamos em keywords com 'webmotors' vs sem?"
+    - "Quanto gastamos em keywords com 'brandx' vs sem?"
     - "% do custo de keywords de marca vs genéricas"
 
     A agregação é feita 100% server-side, sem truncamento.
@@ -419,7 +419,7 @@ def client_accounts(client_name: str) -> dict:
     """Resolve o nome de um cliente para seus customer_ids e MCC.
 
     Use SEMPRE PRIMEIRO quando o usuário mencionar um cliente pelo nome
-    (ex: "Example Client", "Vitafor", "Savegnago") sem informar IDs.
+    (ex: "Example Client", "BrandX", "BrandY") sem informar IDs.
     Retorna os customer_ids e mcc_id necessários para as demais ferramentas.
 
     Args:

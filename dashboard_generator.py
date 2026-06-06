@@ -39,7 +39,7 @@ def _humanize(s: str) -> str:
     return re.sub(r'\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b', _replace_token, s)
 
 def _clean_keyword(kw: str) -> str:
-    """Remove classification from keyword: 'vitafor (pura)' -> 'vitafor'"""
+    """Remove classification from keyword: 'brandx (pura)' -> 'brandx'"""
     return re.sub(r'\s*\((?:pura|puras|composta|compostas)\)\s*$', '', str(kw), flags=re.IGNORECASE).strip()
 
 # ---- Renderer ------------------------------------------------------------
@@ -49,22 +49,27 @@ def render_dashboard(spec: dict, templates_dir: Path, output_path: Path) -> Path
     tabs_nav, tabs_content, chart_inits = _render_tabs(tabs, templates_dir)
     shell = (templates_dir / "shell.html").read_text(encoding="utf-8")
     branding = spec["branding"]
+    client_logo_html = _render_client_logo(branding.get("client_logo"), spec["client_name"])
+    brandguard_logo_html = _render_brandguard_logo(branding.get("brandguard_logo_url"))
+    logos = [p for p in (client_logo_html, brandguard_logo_html) if p and p.strip()]
+    logos_html = '<span class="sep">&times;</span>'.join(logos)
     vars_ = {
         "CLIENT_NAME": spec["client_name"],
         "TITLE": spec["title"],
         "SUBTITLE": spec.get("subtitle", ""),
-        "PASSWORD": spec["password"],
+        "PASSWORD": spec.get("password", ""),
         "PERIOD_LABEL": spec.get("period_label", ""),
         "GENERATED_AT": spec.get("generated_at", ""),
         "PRIMARY": branding["primary"],
         "PRIMARY_LIGHT": branding.get("primary_light", branding["primary"]),
         "PRIMARY_DARK": branding.get("primary_dark", branding["primary"]),
-        "CLIENT_LOGO_HTML": _render_client_logo(branding["client_logo"], spec["client_name"]),
-        "BRANDGUARD_LOGO_HTML": _render_brandguard_logo(branding.get("brandguard_logo_url")),
+        "LOGOS_HTML": logos_html,
+        "CLIENT_LOGO_HTML": client_logo_html,
+        "BRANDGUARD_LOGO_HTML": brandguard_logo_html,
         "TABS_NAV": tabs_nav,
         "TABS_CONTENT": tabs_content,
         "CHART_INIT_SCRIPT": "\n".join(chart_inits),
-        "FOOTER_TEXT": spec.get("footer_text", "Brand Protection & Performance"),
+        "FOOTER_TEXT": spec.get("footer_text", "BrandGuard — Proteção e Performance de Marca"),
     }
     html_out = _substitute(shell, vars_)
     _validate_no_placeholders(html_out)
@@ -116,6 +121,7 @@ def _render_block(block, templates_dir):
     # Blocos não-chart e não-alert-box ganham heading opcional via block.title
     t = block.get("type", "")
     wraps_title = t not in ("chart-line", "chart-bar", "chart-doughnut", "chart-mixed",
+                             "chart-scatter", "chart-doughnut-grid", "chart-grid",
                              "alert-box", "html-block", "table-sortable", "opportunity-list")
     # (table-sortable e opportunity-list já têm title interno via _render_*)
     if wraps_title and block.get("title"):
@@ -128,6 +134,10 @@ def _render_block(block, templates_dir):
 
 def _dispatch_block(block, templates_dir):
     t = block.get("type", "")
+    if t == "chart-doughnut-grid":
+        return _render_doughnut_grid(block)
+    if t == "chart-grid":
+        return _render_chart_grid(block, templates_dir)
     if t.startswith("chart-"):
         return _render_chart(block)
     if t == "html-block":
@@ -178,6 +188,7 @@ def _render_chart(block):
     if ref:
         annotations["refLine"] = {
             "type": "line",
+            "yScaleID": ref.get("yScaleID", "y"),
             "yMin": ref["value"], "yMax": ref["value"],
             "borderColor": ref.get("color", "#94A3B8"),
             "borderWidth": 2,
@@ -213,13 +224,92 @@ def _render_chart(block):
     return canvas, [init]
 
 
-def _render_client_logo(logo: dict, client_name: str) -> str:
+def _render_chart_grid(block, templates_dir):
+    """Grid responsivo de chart blocks (chart-mixed, chart-line, etc.).
+
+    Spec:
+      {"type": "chart-grid", "columns": 2,
+       "items": [ {chart-mixed-spec}, {chart-mixed-spec}, ... ]}
+    """
+    items = block.get("items") or []
+    if not items:
+        return "", []
+    cols = block.get("columns") or 2
+    cards = []
+    inits = []
+    for it in items:
+        h, i = _render_chart(it)
+        cards.append(f'<div class="chart-grid-cell">{h}</div>')
+        inits.extend(i)
+    body = (
+        f'<div class="chart-grid" '
+        f'style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));'
+        f'gap:18px;margin:10px 0 18px;">'
+        + "".join(cards) +
+        '</div>'
+    )
+    return body, inits
+
+
+def _render_doughnut_grid(block):
+    """Grid compacto de doughnuts lado a lado. Cada item segue shape do chart-doughnut.
+
+    Spec:
+      {"type": "chart-doughnut-grid", "title": "...", "items": [
+         {"id": "...", "title": "...", "config": {...}},
+         ...
+      ]}
+    """
+    items = block.get("items") or []
+    if not items:
+        return "", []
+    title = block.get("title", "")
+    title_html = (f'<h3 class="block-heading">'
+                  f'<i class="{html.escape(block.get("icon",""))}"></i>'
+                  f'{html.escape(title)}</h3>') if title else ""
+
+    n = len(items)
+    cols = min(n, 4)
+    cards = []
+    inits = []
+    for it in items:
+        cid = it["id"]
+        sub = it.get("title", "")
+        center_txt = it.get("center_text", "")
+        center_html = (f'<div class="donut-center">{html.escape(center_txt)}</div>'
+                       if center_txt else "")
+        cards.append(
+            f'<div style="display:flex;flex-direction:column;align-items:center;'
+            f'background:#fff;border:1px solid #E2E8F0;border-radius:12px;'
+            f'padding:14px 8px;box-shadow:0 1px 2px rgba(0,0,0,0.04);">'
+            f'<div style="font-size:13px;font-weight:600;color:#334155;'
+            f'margin-bottom:8px;text-align:center;">{html.escape(sub)}</div>'
+            f'<div class="donut-wrapper" style="position:relative;width:100%;height:170px;">'
+            f'<canvas id="{cid}"></canvas>{center_html}</div></div>'
+        )
+        cfg = json.dumps(it["config"], ensure_ascii=False)
+        inits.append(
+            f'new Chart(document.getElementById("{cid}").getContext("2d"), {cfg});'
+        )
+
+    body = (
+        f'{title_html}'
+        f'<div style="display:grid;grid-template-columns:repeat({cols},1fr);'
+        f'gap:14px;margin:12px 0 18px;">' + "".join(cards) + '</div>'
+    )
+    return body, inits
+
+
+def _render_client_logo(logo, client_name: str) -> str:
+    if logo is None:
+        return ""  # sem badge nem nome (estudo interno, não cliente)
     t = logo.get("type")
     if t == "img" and logo.get("url"):
         img_filter = "" if logo.get("no_invert") else "filter:brightness(0) invert(1);"
         show_name = "" if logo.get("hide_name") else f'<span>{html.escape(client_name)}</span>'
+        height = logo.get("height", 28)
         return (f'<div class="client-logo"><img src="{html.escape(logo["url"])}" '
-                f'alt="{html.escape(client_name)}" style="height:28px;{img_filter}">'
+                f'alt="{html.escape(client_name)}" style="height:{int(height)}px;{img_filter}">'
                 f'{show_name}</div>')
     if t == "icon" and logo.get("icon_class"):
         return (f'<div class="client-logo"><i class="{html.escape(logo["icon_class"])}"></i>'
@@ -236,6 +326,8 @@ def _render_client_logo(logo: dict, client_name: str) -> str:
 
 
 def _render_brandguard_logo(url: str | None) -> str:
+    if url == "":
+        return ""  # explicitamente vazio = não renderizar (estudo interno, não cliente)
     if url:
         return f'<img class="brandguard-img" src="{html.escape(url)}" alt="BrandGuard">'
     # SVG inline simples — BrandGuard não fornece SVG público, usamos texto estilizado
@@ -315,15 +407,105 @@ def _render_alert_box(block, templates_dir):
     })
 
 
+_TABLE_FORMATTERS = {
+    "brl": _fmt_brl,
+    "pct": _fmt_pct,
+    "pct_signed": lambda v: ("+" if v >= 0 else "-") + _fmt_pct(abs(v)),
+    "int": lambda v: f"{int(v):,}".replace(",", "."),
+    "num": lambda v: f"{v:.2f}".replace(".", ","),
+}
+
+
+_TABLE_ID_COUNTER = {"n": 0}
+
+
+def _next_table_id(block):
+    if block.get("id"):
+        return block["id"]
+    _TABLE_ID_COUNTER["n"] += 1
+    return f"tbl_{_TABLE_ID_COUNTER['n']}"
+
+
 def _render_table_sortable(block, templates_dir):
-    headers = "".join(f'<th>{html.escape(h)}</th>' for h in block.get("headers", []))
-    rows_html = []
-    for row in block.get("rows", []):
-        cells = "".join(f'<td>{c if isinstance(c, str) else html.escape(str(c))}</td>' for c in row)
-        rows_html.append(f'<tr>{cells}</tr>')
+    columns = block.get("columns")
+    rows_raw = block.get("rows", [])
+    row_emails = block.get("row_emails") or []  # opcional: 1 e-mail por row
+
+    def _row_attr(idx: int) -> str:
+        if idx < len(row_emails) and row_emails[idx]:
+            return f' data-email="{html.escape(row_emails[idx])}"'
+        return ""
+
+    if columns:
+        headers = "".join(
+            f'<th>{html.escape(c.get("label", c.get("key", "")))}</th>' for c in columns
+        )
+        rows_html = []
+        for idx, row in enumerate(rows_raw):
+            if not isinstance(row, dict):
+                raise ValueError(
+                    f"table-sortable with 'columns' requires 'rows' as list[dict]; "
+                    f"got row of type {type(row).__name__}"
+                )
+            cells = []
+            for col in columns:
+                value = row.get(col["key"], "")
+                fmt = col.get("format")
+                if fmt and fmt in _TABLE_FORMATTERS and isinstance(value, (int, float)):
+                    value = _TABLE_FORMATTERS[fmt](value)
+                if isinstance(value, str):
+                    cells.append(f"<td>{value}</td>")
+                else:
+                    cells.append(f"<td>{html.escape(str(value))}</td>")
+            rows_html.append(f"<tr{_row_attr(idx)}>{''.join(cells)}</tr>")
+    elif block.get("headers") is not None:
+        headers = "".join(f'<th>{html.escape(h)}</th>' for h in block["headers"])
+        rows_html = []
+        for idx, row in enumerate(rows_raw):
+            cells = "".join(
+                f'<td>{c if isinstance(c, str) else html.escape(str(c))}</td>' for c in row
+            )
+            rows_html.append(f"<tr{_row_attr(idx)}>{cells}</tr>")
+    else:
+        raise ValueError(
+            "table-sortable block requires either 'headers' (list[str]) + 'rows' (list[list]) "
+            f"or 'columns' (list[dict]) + 'rows' (list[dict]). Got keys: {sorted(block.keys())}"
+        )
+
+    table_id = _next_table_id(block)
+
+    search_html = ""
+    if block.get("searchable"):
+        placeholder = block.get("search_placeholder", "Buscar...")
+        search_html = (
+            f'<input type="search" class="table-filter" '
+            f'placeholder="{html.escape(placeholder)}" '
+            f'oninput="filterTable(this, \'{table_id}\')">'
+        )
+
+    email_filter_html = ""
+    email_options = block.get("email_filter_options")
+    if email_options:
+        opts = ['<option value="">Todos os e-mails</option>']
+        for opt in email_options:
+            val = html.escape(opt["value"])
+            label = html.escape(opt["label"])
+            opts.append(f'<option value="{val}">{label}</option>')
+        email_filter_html = (
+            f'<div class="email-filter-wrap">'
+            f'<label for="emailFilter_{table_id}"><i class="fas fa-filter"></i> Filtrar por e-mail:</label>'
+            f'<select id="emailFilter_{table_id}" '
+            f'onchange="filterTableByEmail(this, \'{table_id}\')">'
+            + "".join(opts) +
+            f'</select></div>'
+        )
+
     snippet = _load_component(templates_dir, "table-sortable")
     return _substitute(snippet, {
         "TITLE": html.escape(block.get("title", "")),
+        "TABLE_ID": table_id,
+        "SEARCH_FILTER_HTML": search_html,
+        "EMAIL_FILTER_HTML": email_filter_html,
         "HEADERS_HTML": headers,
         "ROWS_HTML": "".join(rows_html),
     })

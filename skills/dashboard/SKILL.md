@@ -35,7 +35,7 @@ Gera um dashboard HTML interativo seguindo o padrão visual BrandGuard (referên
 /dashboard Example Client
 /dashboard "Example Co" --json cpc_data_stay_cloud_09_04_2026.json
 /dashboard "Example Health" --type shield --no-deploy
-/dashboard Vitafor --color "#00A651" --logo "https://vitafor.com.br/logo.svg"
+/dashboard BrandX --color "#00A651" --logo "https://brandx.example/logo.svg"
 ```
 
 ---
@@ -89,7 +89,7 @@ Ordem de precedência:
 
 **Opções extras para `type: "img"`:**
 - `"no_invert": true` — desabilita o filtro `brightness(0) invert(1)` que converte a imagem para branco. Usar quando a imagem já tem cores adequadas para o header (ex: logo branco sobre fundo da cor da marca).
-- `"hide_name": true` — não exibe `<span>ClientName</span>` após a imagem. Usar quando a imagem do logo já contém o nome da marca (evita duplicação tipo "Idwall Idwall").
+- `"hide_name": true` — não exibe `<span>ClientName</span>` após a imagem. Usar quando a imagem do logo já contém o nome da marca (evita duplicação tipo "BrandX BrandX").
 
 #### Senha
 
@@ -308,10 +308,10 @@ Duas variantes, usar conforme o contexto:
 
 **Exemplo:**
 ```python
-# opportunities[i] = "[ALTA] Testar separar campanha core de 'anglo' em exata. O cálculo usa 80% do CPC médio dos 14 dias."
+# opportunities[i] = "[ALTA] Testar separar campanha core de 'brandx' em exata. O cálculo usa 80% do CPC médio dos 14 dias."
 {
   "severity": "ALTA",
-  "title": "Testar separar campanha core de 'anglo' em exata.",
+  "title": "Testar separar campanha core de 'brandx' em exata.",
   "description": "O cálculo usa 80% do CPC médio dos 14 dias."
 }
 ```

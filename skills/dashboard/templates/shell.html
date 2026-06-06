@@ -72,6 +72,7 @@
       font-size: 18px; color: var(--primary);
     }
     .login-logos .client-logo i { font-size: 22px; }
+    .login-logos .client-logo img { filter: brightness(0) !important; }
     .login-logos .sep { font-size: 18px; color: var(--gray-400); font-weight: 300; }
     .login-logos .brandguard-logo { height: 32px; }
     .login-title {
@@ -127,11 +128,13 @@
     .header-logos .client-logo i { font-size: 24px; }
     .header-logos .sep { opacity: 0.5; font-size: 16px; }
     .header-logos .brandguard-img { height: 28px; filter: brightness(0) invert(1); }
-    .header-date { font-size: 13px; opacity: 0.6; }
+    .header-date { font-size: 13px; opacity: 0.7; }
     .header h1 {
       font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 800;
+      margin-bottom: 8px;
     }
-    .header .subtitle { font-size: 14px; opacity: 0.8; margin-top: 4px; }
+    .header .subtitle { font-size: 17px; font-weight: 500; opacity: 0.92; margin-bottom: 10px; }
+    .header .scope { font-size: 13px; opacity: 0.72; font-weight: 400; }
 
     /* -- Nav ---------------------------------------------------- */
     .nav {
@@ -149,7 +152,12 @@
       display: flex; align-items: center; gap: 8px;
     }
     .nav-item:hover { color: var(--primary); background: var(--gray-50); }
-    .nav-item.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .nav-item.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      border-bottom-width: 3px;
+      background: linear-gradient(180deg, transparent 0%, rgba(21, 101, 192, 0.04) 100%);
+    }
 
     /* -- Content ------------------------------------------------ */
     .content { max-width: 1600px; margin: 0 auto; padding: 32px 48px; }
@@ -254,21 +262,75 @@
       border-radius: 20px; font-size: 11px; font-weight: 600;
     }
 
+    /* -- Mini-barra inline nas células de % das tabelas ----------- */
+    .bar-cell {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 18px;
+      min-width: 90px;
+      background: #F1F5F9;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-cell .bar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      border-radius: 4px;
+      opacity: 0.78;
+    }
+    .bar-cell.inst .bar { background: linear-gradient(90deg, #1565C0, #1976D2); }
+    .bar-cell.gen .bar { background: linear-gradient(90deg, #FF6F00, #FF8F00); }
+    .bar-cell .bar-val {
+      position: relative;
+      z-index: 1;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1E293B;
+      white-space: nowrap;
+    }
+
+    /* -- Chart grid (charts em layout responsivo) ------------------ */
+    .chart-grid-cell { min-width: 0; }
+    @media (max-width: 768px) {
+      .chart-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* -- Donut center label (% no centro dos doughnuts compactos) -- */
+    .donut-wrapper { position: relative; }
+    .donut-center {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 55%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px; font-weight: 800;
+      color: var(--primary);
+      pointer-events: none;
+    }
+
     /* -- Summary Banner ----------------------------------------- */
     .summary-banner {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       border-radius: 20px; padding: 40px; color: #fff; margin-bottom: 32px;
     }
     .summary-banner .banner-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 24px;
     }
+    .summary-banner .banner-item { text-align: center; }
     .summary-banner .banner-item .label {
       font-size: 12px; opacity: 0.8; text-transform: uppercase;
       font-weight: 600; letter-spacing: 0.5px; margin-bottom: 4px;
     }
     .summary-banner .banner-item .value {
-      font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 900;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 2.2vw, 36px);
+      font-weight: 900;
+      white-space: nowrap;
     }
     .summary-banner .banner-item .sub {
       font-size: 13px; opacity: 0.7; margin-top: 2px;
@@ -356,6 +418,40 @@
       letter-spacing: 0.5px; color: var(--gray-500); padding: 12px 24px;
       text-align: left; background: var(--gray-50);
       border-bottom: 1px solid var(--gray-200);
+      white-space: nowrap;
+    }
+    /* Filtro de tabela (input search) */
+    .table-filter {
+      display: block; width: 100%; max-width: 360px;
+      padding: 8px 12px; margin: 0 0 12px;
+      font-size: 13px; color: var(--gray-700);
+      background: #fff; border: 1px solid var(--gray-200);
+      border-radius: 8px; outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .table-filter:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.15);
+    }
+    /* Dropdown de filtro por e-mail */
+    .email-filter-wrap {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 0 18px;
+      padding: 12px 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .email-filter-wrap label {
+      font-weight: 600; color: var(--gray-700);
+    }
+    .email-filter-wrap select {
+      flex: 1; max-width: 360px;
+      padding: 6px 10px; font-size: 13px;
+      border: 1px solid var(--gray-200);
+      border-radius: 6px; background: #fff;
+      cursor: pointer;
     }
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { color: var(--primary); }
@@ -572,6 +668,7 @@
       font-family: 'Montserrat', sans-serif; font-weight: 800;
       font-size: 14px; color: var(--primary);
     }
+    .footer-logos .client-logo img { filter: brightness(0) !important; }
     .footer-logos .client-logo i { font-size: 16px; }
     .footer-logos .sep { color: var(--gray-400); font-size: 14px; }
     .footer-logos .brandguard-img {
@@ -611,7 +708,7 @@
 <!-- -- Login ---------------------------------------------------- -->
 <div id="login-screen">
   <div class="login-card">
-    <div class="login-logos">{{CLIENT_LOGO_HTML}}<span class="sep">&times;</span>{{BRANDGUARD_LOGO_HTML}}</div>
+    <div class="login-logos">{{LOGOS_HTML}}</div>
     <h2 class="login-title">{{TITLE}}</h2>
     <p class="login-subtitle">{{SUBTITLE}}</p>
     <input id="password-input" class="login-input" type="password"
@@ -627,11 +724,11 @@
 <!-- -- Header --------------------------------------------------- -->
 <div class="header">
   <div class="header-top">
-    <div class="header-logos">{{CLIENT_LOGO_HTML}}<span class="sep">&times;</span>{{BRANDGUARD_LOGO_HTML}}</div>
-    <div class="header-date">{{PERIOD_LABEL}}</div>
+    <div class="header-logos">{{LOGOS_HTML}}</div>
   </div>
   <h1>{{TITLE}}</h1>
   <div class="subtitle">{{SUBTITLE}}</div>
+  <div class="scope">{{PERIOD_LABEL}}</div>
 </div>
 
 <!-- -- Nav ------------------------------------------------------ -->
@@ -642,7 +739,7 @@
 
 <!-- -- Footer --------------------------------------------------- -->
 <footer>
-  <div class="footer-logos">{{CLIENT_LOGO_HTML}}<span class="sep">&times;</span>{{BRANDGUARD_LOGO_HTML}}</div>
+  <div class="footer-logos">{{LOGOS_HTML}}</div>
   <p class="footer-text">{{FOOTER_TEXT}}</p>
 </footer>
 
@@ -703,9 +800,41 @@
     if (typeof window['render_' + dataKey] === 'function') window['render_' + dataKey]();
   }
 
-  // -- Auto-focus password --------------------------------------
+  // -- Filtro de tabela (busca client-side por texto) -------------
+  function filterTable(input, tableId) {
+    const v = (input.value || '').toLowerCase().trim();
+    const tbody = document.querySelector(`#${tableId} tbody`);
+    if (!tbody) return;
+    tbody.querySelectorAll('tr').forEach(tr => {
+      // Última linha pode ser TOTAL — preserva sempre
+      const isTotal = tr.querySelector('strong') && tr.textContent.includes('TOTAL');
+      if (isTotal) { tr.style.display = v ? 'none' : ''; return; }
+      const text = tr.textContent.toLowerCase();
+      tr.style.display = !v || text.includes(v) ? '' : 'none';
+    });
+  }
+
+  // -- Filtro de tabela por e-mail (usa data-email nas linhas) ----
+  function filterTableByEmail(select, tableId) {
+    const v = select.value;
+    const tbody = document.querySelector(`#${tableId} tbody`);
+    if (!tbody) return;
+    tbody.querySelectorAll('tr').forEach(tr => {
+      const isTotal = tr.querySelector('strong') && tr.textContent.includes('TOTAL');
+      if (isTotal) { tr.style.display = v ? 'none' : ''; return; }
+      const e = tr.getAttribute('data-email') || '';
+      tr.style.display = !v || e === v ? '' : 'none';
+    });
+  }
+
+  // -- Auto-skip login se senha vazia, senão auto-focus -----------
   window.addEventListener('load', () => {
-    document.getElementById('password-input').focus();
+    if (!senha) {
+      document.getElementById('login-screen').classList.add('hidden');
+      initReport();
+    } else {
+      document.getElementById('password-input').focus();
+    }
   });
 </script>
 </body>

@@ -1,0 +1,189 @@
+{
+  "client_name": "Dashboard Regression",
+  "password": "DashboardRegressionBrandGuard",
+  "title": "Fixture de Regressão — Todos os tipos de bloco",
+  "subtitle": "Cobre todos os componentes e chart types",
+  "period_label": "01/01/2026 a 31/01/2026",
+  "generated_at": "FIXED_TIMESTAMP",
+  "branding": {
+    "primary": "#2563EB",
+    "primary_light": "#3B82F6",
+    "primary_dark": "#1E40AF",
+    "client_logo": { "type": "letter", "letter": "D", "bg": "#2563EB" },
+    "brandguard_logo_url": null
+  },
+  "tabs": [
+    {
+      "id": "overview",
+      "icon": "fas fa-chart-pie",
+      "label": "Visão Geral",
+      "blocks": [
+        {
+          "type": "summary-banner",
+          "items": [
+            { "label": "CPC Médio", "value": "R$ 1,23", "sub": "média do período" },
+            { "label": "IS", "value": "87,5%", "sub": "impression share" },
+            { "label": "Custo/Conv", "value": "R$ 45,67", "sub": "últimos 30d" },
+            { "label": "Inflexão", "value": "15/01", "sub": "data detectada" }
+          ]
+        },
+        {
+          "type": "evolution-cards",
+          "items": [
+            { "label": "CPC", "from": "R$ 0,95", "to": "R$ 1,23", "tone": "negative", "badge": "+29,5%", "badge_bg": "#FEE2E2", "badge_color": "#991B1B" },
+            { "label": "Conversões", "from": "320", "to": "456", "tone": "positive", "badge": "+42,5%", "badge_bg": "#D1FAE5", "badge_color": "#065F46" }
+          ]
+        },
+        {
+          "type": "alert-box",
+          "variant": "auto",
+          "icon": "fas fa-lightbulb",
+          "title": "Resumo Executivo",
+          "bullets": [
+            "CPC cresceu 29,5% entre 15/01 e 31/01",
+            "Conversões compensaram em 42,5% no mesmo período"
+          ]
+        },
+        {
+          "type": "kpi-cards",
+          "title": "Contexto da Campanha",
+          "icon": "fas fa-cog",
+          "items": [
+            { "label": "Cliques", "value": "1.234", "sub": "últimos 30d", "border": "border-blue" },
+            { "label": "Impressões", "value": "98.765", "sub": "últimos 30d" },
+            { "label": "Branded", "value": "78,4%", "sub": "do investimento", "tone": "positive" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evolution",
+      "icon": "fas fa-chart-line",
+      "label": "Evolução",
+      "blocks": [
+        {
+          "type": "alert-box",
+          "variant": "auto",
+          "icon": "fas fa-info-circle",
+          "title": "Observação",
+          "bullets": ["Este deve ser light (segundo auto)"]
+        },
+        {
+          "type": "chart-line",
+          "id": "chart_line",
+          "title": "Série Temporal CPC",
+          "config": {
+            "type": "line",
+            "data": {
+              "labels": ["01/01", "08/01", "15/01", "22/01", "29/01"],
+              "datasets": [{ "label": "CPC", "data": [0.95, 1.05, 1.15, 1.20, 1.23], "borderColor": "#2563EB", "tension": 0.3 }]
+            }
+          }
+        },
+        {
+          "type": "chart-bar",
+          "id": "chart_bar",
+          "title": "Top 5 Termos",
+          "config": {
+            "type": "bar",
+            "data": {
+              "labels": ["termo A", "termo B", "termo C", "termo D", "termo E"],
+              "datasets": [{ "label": "Custo", "data": [450, 320, 210, 180, 150] }]
+            }
+          }
+        },
+        {
+          "type": "chart-doughnut",
+          "id": "chart_doughnut",
+          "title": "Distribuição de Custo",
+          "config": {
+            "type": "doughnut",
+            "data": {
+              "labels": ["Branded", "Não-Branded", "PMax"],
+              "datasets": [{ "data": [784, 156, 60] }]
+            }
+          }
+        },
+        {
+          "type": "chart-mixed",
+          "id": "chart_mixed",
+          "title": "CPC + Cliques",
+          "config": {
+            "type": "bar",
+            "data": {
+              "labels": ["01/01", "15/01", "31/01"],
+              "datasets": [
+                { "type": "line", "label": "CPC", "data": [0.95, 1.15, 1.23], "yAxisID": "y1" },
+                { "type": "bar", "label": "Cliques", "data": [340, 420, 510], "yAxisID": "y" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "icon": "fas fa-stethoscope",
+      "label": "Diagnóstico",
+      "blocks": [
+        {
+          "type": "issue-cards",
+          "items": [
+            { "campaign": "Search - Branded", "problem": "Budget Lost IS alto", "detail": "43% do IS perdido por budget em 12/01" },
+            { "campaign": "PMax - All Products", "problem": "Canibalização", "detail": "Disputa com Search em 18 keywords branded" }
+          ]
+        },
+        {
+          "type": "correlation-table",
+          "rows": [
+            { "variacao": "CPC +29%", "causa": "Aumento de lances PMax", "evidencia": "Change history 12/01", "acao": "Reduzir bid multiplier PMax" },
+            { "variacao": "IS -12%", "causa": "Budget insuficiente", "evidencia": "Budget Lost IS 43%", "acao": "Aumentar budget em 30%" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "icon": "fas fa-magnifying-glass",
+      "label": "Termos",
+      "blocks": [
+        {
+          "type": "table-sortable",
+          "title": "Top Termos por Custo",
+          "headers": ["Termo", "CPC anterior", "CPC atual", "Δ%", "Custo", "Cliques"],
+          "rows": [
+            ["marca X", "R$ 0,85", "R$ 1,10", "<span class=\"tag-danger\">+29,4%</span>", "R$ 450,00", "409"],
+            ["produto Y", "R$ 1,20", "R$ 1,35", "<span class=\"tag-warning\">+12,5%</span>", "R$ 320,00", "237"]
+          ]
+        },
+        {
+          "type": "html-block",
+          "html": "<div class='html-block-marker'>Escape hatch funcionando</div>"
+        }
+      ]
+    },
+    {
+      "id": "opportunities",
+      "icon": "fas fa-lightbulb",
+      "label": "Recomendações",
+      "blocks": [
+        {
+          "type": "opportunity-list",
+          "title": "Ações Prioritárias",
+          "items": [
+            { "severity": "ALTA", "title": "Reduzir bid multiplier PMax", "description": "Bid modifier de +30% em PMax está canibalizando Search Branded. Reduzir para 0%." },
+            { "severity": "MÉDIA", "title": "Aumentar budget Search", "description": "Budget Lost IS em 43%; aumento de 30% recupera parte do volume." },
+            { "severity": "BAIXA", "title": "Revisar negativas", "description": "3 termos não-relacionados identificados na semana." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty_tab",
+      "icon": "fas fa-eye-slash",
+      "label": "Vazia (deve sumir)",
+      "blocks": []
+    }
+  ],
+  "footer_text": "Fixture de regressão · BrandGuard"
+}

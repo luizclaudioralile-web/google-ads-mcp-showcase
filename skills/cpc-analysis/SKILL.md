@@ -195,7 +195,7 @@ Chame `search_terms_full(customer_id, mcc, period_atual)` e `search_terms_full(c
 Verifique:
 - **Canibalização interna por broad match** (POP passo 5 — caso mais comum em conta com múltiplas campanhas Search): para cada termo de marca analisado, agregue o `search_terms_full` por campanha. **Toda campanha que aparece no leilão para o termo é candidata a canibalização — independentemente de ter a keyword cadastrada.** Em seguida, cruze com `keyword_view` para distinguir:
   - Campanhas que **compraram a keyword** (têm `ad_group_criterion.keyword.text = '<termo>'`).
-  - Campanhas que **disputam o termo sem comprá-lo** (entram no leilão por broad match de keywords genéricas — ex.: campanha com "cursinho" em BROAD captura "anglo" no search term).
+  - Campanhas que **disputam o termo sem comprá-lo** (entram no leilão por broad match de keywords genéricas — ex.: campanha com "cursinho" em BROAD captura "brandx" no search term).
   - O segundo grupo é canibalização interna real e deve aparecer no `correlation_matrix`. Compare também o volume da campanha entre os dois períodos: se ela cresceu (cliques, custo) na semana atual, é evidência forte de impacto sobre as campanhas que compraram a keyword.
 - **Canibalização PMax** (POP passos 6 e 8): termos de marca em campanhas PERFORMANCE_MAX — se o volume de impressões nesses termos aumentou nas datas de inflexão, é forte indicativo de canibalização.
 - **Termos irrelevantes**: search terms non-branded consumindo budget de campanhas institucionais.
