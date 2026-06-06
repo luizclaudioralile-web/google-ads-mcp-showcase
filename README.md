@@ -35,7 +35,7 @@ A connected set of tools that turn raw Google Ads data into decisions and remove
  ┌─────────────┐            ┌─────────────────┐          ┌──────────────────┐
  │ Weekly       │            │ Analysis &      │          │ Dashboard         │
  │ Monitor      │            │ Reporting       │          │ Generator         │
- │ (SQLite +    │            │ (CPC / shield,  │          │ (Jinja2 +         │
+ │ (SQLite +    │            │ (CPC / shield,  │          │ (stdlib +         │
  │ Chat/Pipefy) │            │ python-docx)    │          │ Chart.js → Vercel)│
  └─────────────┘            └─────────────────┘          └──────────────────┘
 ```
@@ -54,7 +54,7 @@ A connected set of tools that turn raw Google Ads data into decisions and remove
 
 ## Tech stack
 
-Python · FastMCP · Google Ads API (GAQL) · SQLite · BigQuery · Jinja2 · Chart.js · python-docx · proto-plus · Vercel · GitHub Actions
+Python · FastMCP · Google Ads API (GAQL) · SQLite · BigQuery · Chart.js · python-docx · proto-plus · Vercel · GitHub Actions
 
 ## Engineering highlights (anonymized)
 
